@@ -41,3 +41,18 @@ LEFT JOIN Measurements m
 ON m.SensorId = s.Id 
 GROUP BY s.Id, s.Name;
 
+-- 6 Identifier le capteur ayant enregistré la valeur de mesure la plus élevée.
+
+SELECT s.Id, s.Name, m.Value, m.Date
+FROM Measurements m
+JOIN Sensors s ON s.Id = m.SensorId
+WHERE m.Value = (SELECT MAX(Value) FROM Measurements);
+-- 7 Compter le nombre d'équipements installés dans chaque lieu.
+
+SELECT l.Id, l.Name, COUNT(d.Serial) AS NbEquipements
+FROM Locations l
+LEFT JOIN Devices d ON d.LocationId = l.Id
+GROUP BY l.Id, l.Name;
+
+
+
